@@ -85,4 +85,4 @@ jobs:
         run: |
           $archive = "RingKit-$env:GITHUB_REF_NAME-windows-x64.zip"
           Compress-Archive -Path release/RingKit.exe,release/LICENSE,release/CHANGELOG.md,release/THIRD-PARTY.txt,release/NOTICE.md,release/README*.md,release/SECURITY.md,release/CONTRIBUTING.md,release/docs,release/public -DestinationPath $archive
-          gh release create "$env:GITHUB_REF_NAME" --repo "$env:GITHUB_REPOSITORY" --verify-tag --draft --generate-notes $archive release/RingKit.exe release/RingKit.exe.sig release/THIRD-PARTY.txt
+          gh release create "$env:GITHUB_REF_NAME" --repo "$env:GITHUB_REPOSITORY" --verify-tag --draft --notes-file release/CHANGELOG.md $archive release/RingKit.exe release/RingKit.exe.sig release/THIRD-PARTY.txt

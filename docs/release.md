@@ -4,7 +4,7 @@
 
 - 产品名 **RingKit**，仓库名 **RingKit-SF6**，内部包名 `ringkit`。保留应用标识 `cn.ringkit.sf6`、`RingKit.data` 和已保存的配置。
 - 开源历史从 **0.1.0** 开始。修复递增补丁号，增加功能递增次版本号，兼容性有变化时在更新记录里写明迁移方法。构建渠道与版本号分开，不用功能名给程序编号。
-- `npm run version:set -- 0.1.1` 可同步修改五个版本文件（示例）。`npm run version:check` 检查一致性。候选版使用 `X.Y.Z-rc.N`；只有正式版本使用发布标签 `vX.Y.Z`。
+- `npm run version:set -- X.Y.Z` 同步更新程序版本、锁文件和项目介绍标题。`npm run version:check` 检查一致性。候选版使用 `X.Y.Z-rc.N`；只有正式版本使用发布标签 `vX.Y.Z`。
 - 公开程序固定为 `RingKit.exe`，签名为 `RingKit.exe.sig`。发布包用 `RingKit-vX.Y.Z-windows-x64.zip`，未注册的本地包另加 `-local` 后缀。个人版固定为 `RingKit-Personal.exe`，只用于自测或平台审核。
 
 ## 首次开源

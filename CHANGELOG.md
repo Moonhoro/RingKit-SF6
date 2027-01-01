@@ -1,24 +1,7 @@
-# Changelog
+# RingKit v0.1.0
 
-## 0.1.0 — Initial open-source version
-
-### Library and outfits
-
-- Import ZIP, RAR, 7Z, PAK and loose files. Manage variants, fighter slots, load order, conflicts and recovery snapshots.
-- Switch between vanilla and the last mod setup without removing the library or downloads.
-- Mix outfits by part or advanced file selection. Orbit and zoom local SF6 meshes with matching ALBD maps, or fall back to eight fixed views. Generate wardrobe covers from the selected files.
-
-### Nexus Mods
-
-- Separate local, personal testing and registered Nexus channels.
-- Browse mods, translate descriptions, check for updates and pause or resume compatible downloads.
-- Handle changelog lines returned as arrays and translate only expanded notes.
-- Reuse matching files in the selected download folder. Keep website confirmation for restricted links.
-- Explicit paste-and-connect action in private builds. Browser approval with SSO v2 in registered builds.
-
-### Desktop
-
-- Chinese and English interface switch. Nexus content translation remains independent.
-- Signed portable update support for configured releases, with local backup.
-- Preserve legacy libraries, managed deployments, downloads and presets.
-- Public release gate: Nexus registration and live authorization, Windows CI, protected signing and review of the draft assets.
+- 自动识别《街头霸王 6》安装目录，支持拖放安装与批量管理。
+- 按角色和服装槽位换装，自由搭配独立部件，预览 3D 模型。
+- 检查前置依赖和文件冲突，调整加载顺序，保存和分享预设。
+- 一键切换原版与模组配置，支持快照还原和回收站恢复。
+- 连接 Nexus Mods 后可搜索、收藏、翻译模组，检查更新并在后台下载安装。支持暂停和断点续传。

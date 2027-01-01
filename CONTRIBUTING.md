@@ -22,7 +22,7 @@ Build with `npm run desktop`. For UI screenshots, set RINGKIT_SCREENSHOTS=1 only
 - `src/library.ts` holds outfit and library rules; `src/studio.tsx` hosts the editor. The Rust library, deploy and studio modules own filesystem changes and recovery.
 - `src/nexus.ts` handles Nexus metadata and update matching. Download queue state lives in `src/downloads.tsx`; the native transfer and resume modules handle file I/O.
 
-Run `npm run version:check` to check the app version. Maintainers use `npm run version:set -- X.Y.Z` to update all five version files together. After staging new files, run `python scripts/pack-source.py --check` with Python 3. Update the source allowlist when adding new paths.
+Run `npm run version:check` to check the app version. Maintainers use `npm run version:set -- X.Y.Z` to sync the app version, lockfiles and documentation headings. After staging new files, run `python scripts/pack-source.py --check` with Python 3. Update the source allowlist when adding new paths.
 
 ## Pull requests
 
