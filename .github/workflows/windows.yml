@@ -1,0 +1,88 @@
+name: Windows
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 65
+    env:
+      RINGKIT_REPOSITORY: ${{ github.repository }}
+      RINGKIT_NEXUS_SLUG: ${{ vars.RINGKIT_NEXUS_SLUG }}
+      RINGKIT_UPDATE_PUBLIC_KEY: ${{ vars.RINGKIT_UPDATE_PUBLIC_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Check release inputs
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          node scripts/version.mjs tag "$env:GITHUB_REF_NAME"
+          if ($LASTEXITCODE) { exit 1 }
+          if ($env:RINGKIT_NEXUS_SLUG -notmatch '^[A-Za-z0-9_-]{1,80}$') { throw 'Register RingKit with Nexus first' }
+          if ([Convert]::FromBase64String($env:RINGKIT_UPDATE_PUBLIC_KEY).Length -ne 32) { throw 'Missing signing public key' }
+      - run: python scripts/pack-source.py --check
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/sign.mjs test
+      - run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --release --locked -- --test-threads=1
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --release --locked --features nexus-testing -- --test-threads=1
+      - name: UI tests with synthetic accounts
+        run: |
+          npm install --ignore-scripts --prefix "$env:RUNNER_TEMP/ui" playwright@1.56.1
+          if ($LASTEXITCODE) { exit 1 }
+          $env:NODE_PATH = "$env:RUNNER_TEMP/ui/node_modules"
+          node checks/ui.cjs
+      - run: cargo build --manifest-path src-tauri/Cargo.toml --release --locked
+      - run: node scripts/notices.mjs
+      - name: Stage public build only
+        run: |
+          Copy-Item src-tauri/target/release/ringkit.exe release/RingKit.exe
+          Copy-Item LICENSE,CHANGELOG.md,README.md,README.en.md,NOTICE.md,SECURITY.md,CONTRIBUTING.md release/
+          Copy-Item docs release/docs -Recurse
+          New-Item -ItemType Directory -Path release/public/offline -Force
+          Copy-Item public/offline/SOURCES.txt,public/offline/MPL-2.0.txt release/public/offline/
+          Copy-Item scripts/sign.mjs release/sign.mjs
+          Copy-Item package.json release/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-x64
+          path: release/
+          if-no-files-found: error
+  draft:
+    needs: verify
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    runs-on: windows-2025
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-x64
+          path: release
+      - name: Sign portable update
+        env:
+          RINGKIT_SIGNING_KEY: ${{ secrets.RINGKIT_SIGNING_KEY }}
+          RINGKIT_UPDATE_PUBLIC_KEY: ${{ vars.RINGKIT_UPDATE_PUBLIC_KEY }}
+        run: |
+          Copy-Item release/package.json .
+          node release/sign.mjs sign
+      - name: Create draft for manual review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $archive = "RingKit-$env:GITHUB_REF_NAME-windows-x64.zip"
+          Compress-Archive -Path release/RingKit.exe,release/LICENSE,release/CHANGELOG.md,release/THIRD-PARTY.txt,release/NOTICE.md,release/README*.md,release/SECURITY.md,release/CONTRIBUTING.md,release/docs,release/public -DestinationPath $archive
+          gh release create "$env:GITHUB_REF_NAME" --repo "$env:GITHUB_REPOSITORY" --verify-tag --draft --generate-notes $archive release/RingKit.exe release/RingKit.exe.sig release/THIRD-PARTY.txt

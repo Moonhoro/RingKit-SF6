@@ -1,0 +1,56 @@
+[package]
+name = "ringkit"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+bcdec_rs = "0.2.1"
+dirs = "6"
+encoding_rs = "0.8"
+flate2 = "1"
+png = "0.17"
+regex = "1"
+rfd = { version = "0.16", default-features = false }
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "ring"] }
+rustls-platform-verifier = "0.6"
+semver = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tauri = "2"
+tempfile = "3"
+tungstenite = "0.26"
+ureq = { version = "3", features = ["platform-verifier"] }
+uuid = { version = "1", features = ["v4"] }
+walkdir = "2"
+webview2-com = "0.38"
+windows-core = "0.61"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security_Cryptography",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+winreg = "0.55"
+zip = { version = "4", default-features = false, features = ["deflate-flate2"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+nexus-testing = []
+
+[profile.release]
+opt-level = 1
+strip = true
+
+[profile.dev]
+debug = 0

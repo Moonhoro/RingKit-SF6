@@ -1,0 +1,62 @@
+import { invoke } from '@tauri-apps/api/core';
+
+export type Local = {
+  pack?: string;
+  origin?: string;
+  variant?: string;
+  requires?: string[];
+  exclusive?: string;
+  incompatible?: string[];
+  stage?: boolean;
+  photos?: number;
+  pins?: string[];
+  recipe?: boolean;
+  source_version?: string;
+  extra?: boolean;
+  priority: number;
+  id: string;
+  name: string;
+  group: string;
+  author: string;
+  version: string;
+  nexus: number;
+  cover: string;
+  size: number;
+  on: boolean;
+  incomplete: boolean;
+  files: string[];
+};
+export type State = {
+  integration?: 'local' | 'testing' | 'sso';
+  version?: string;
+  appUpdates?: boolean;
+  lastMods?: number;
+  slots?: boolean;
+  nxm?: boolean;
+  game: string;
+  valid: boolean;
+  folder: string;
+  destination: string;
+  ready: boolean;
+  owned: boolean;
+  token: boolean;
+  mods: Local[];
+};
+export type Online = {
+  adultContent?: boolean;
+  ownerId?: string;
+  name: string;
+  modId: number;
+  author: string;
+  summary: string;
+  thumbnailUrl: string;
+  pictureUrl: string;
+  downloads: number;
+  version: string;
+  category: string;
+};
+
+export type Batch = { ids: string[]; errors: string[]; saved?: string; reused?: boolean };
+export type Transfer = { task?: number; phase: string; name: string; done: number; total: number };
+export type Args = Record<string, unknown>;
+export const run = <T>(op: string, args: Args = {}) => invoke<T>('run', { op, args });

@@ -1,0 +1,13 @@
+Mozilla Firefox Translations en → zh-Hans (2.2), MPL-2.0. Unmodified binary data.
+https://github.com/mozilla/translations
+https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models/records
+Model attachment base: https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/
+model.bin    a7ff7d5e-e67e-406c-a34b-a7edea35b10e.bin
+lex.bin      da8fccc0-31df-4665-9703-96d36606e019.bin
+srcvocab.bin ea98c52c-58dc-45d5-af23-38f2b029d020.spm
+trgvocab.bin bddbda68-d4d2-4317-a0a1-119caa47525e.spm
+
+Bergamot translator worker files, @browsermt/bergamot-translator 0.4.9, MPL-2.0.
+Source: https://github.com/browsermt/bergamot-translator
+Exact package: https://registry.npmjs.org/@browsermt/bergamot-translator/-/bergamot-translator-0.4.9.tgz
+See MPL-2.0.txt for license terms.

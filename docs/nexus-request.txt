@@ -1,0 +1,17 @@
+To: support@nexusmods.com
+Subject: Application registration request — RingKit for Street Fighter 6
+
+Hello Nexus Mods Community Team,
+
+I maintain RingKit, an independent, open-source Windows mod manager for Street Fighter 6. I would like to register RingKit for Nexus Mods API access and the official SSO v2 flow. The proposed app name is RingKit; the proposed slug is ringkit-sf6, subject to your approval.
+
+The app lets players browse SF6 mods, check updates for their local library, choose compatible files, manage outfits and revert their own deployments. We use the API for mod metadata, file listings, account validation, content preferences and download links. Requests use the RingKit application name and version. We respect server-side download permissions, including website confirmation where required. We do not operate a mod mirror or an account server.
+
+The enclosed private testing build accepts a tester's own personal API key for review. Please open Settings > English, choose Sign in to Nexus, generate or copy a personal key on the official site, and paste it in the app. You may disconnect it in Settings. No game installation is necessary to view the sign-in flow.
+
+In the intended public build, the user authorizes RingKit through their browser. The Rust backend receives the API key over the Nexus SSO WebSocket, validates it with Nexus and stores it locally using Windows DPAPI. Personal keys from the testing build are not used in public builds. An unregistered default build has Nexus API access disabled. Online text translation is optional and can be switched to offline-only.
+
+I am providing a testing build, source code and logo for review. Please let me know if any additional details or adjustments are required before registration and public release.
+
+Thank you,
+RingKit maintainer

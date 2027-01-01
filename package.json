@@ -1,0 +1,30 @@
+{
+  "name": "ringkit",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "npm run version:check && node scripts/prepare-offline.mjs",
+    "prebuild": "npm run version:check && node scripts/prepare-offline.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "desktop": "npm run build && cargo build --manifest-path src-tauri/Cargo.toml --release --locked",
+    "version:check": "node scripts/version.mjs check",
+    "version:set": "node scripts/version.mjs set"
+  },
+  "dependencies": {
+    "@browsermt/bergamot-translator": "0.4.9",
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@tauri-apps/api": "^2.9.1",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.3",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1"
+  }
+}
