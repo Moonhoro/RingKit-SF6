@@ -29,9 +29,10 @@ sync('package-lock.json', [rootVersion, /("": \{[^}]*?"version": ")[^"]+/]);
 sync('src-tauri/tauri.conf.json', [rootVersion]);
 sync('src-tauri/Cargo.toml', [/(\[package\]\s+name = "ringkit"\s+version = ")[^"]+/]);
 sync('src-tauri/Cargo.lock', [/(\[\[package\]\]\s+name = "ringkit"\s+version = ")[^"]+/]);
-for (const path of ['README.md', 'README.en.md', 'CHANGELOG.md']) {
-  sync(path, [/^(# RingKit v)[^\r\n]+/]);
-}
+const heading = /^(# RingKit v)[^\r\n]+/;
+const localPackage = /(RingKit-v)[\d.]+(?:-rc\.\d+)?(?=-windows-x64-local\.zip)/;
+for (const path of ['README.md', 'README.en.md']) sync(path, [heading, localPackage]);
+sync('CHANGELOG.md', [heading]);
 if (command !== 'set' && changes.size)
   throw Error(
     'Version mismatch in ' + [...changes.keys()].join(', ') + '. Run npm run version:set -- ' + version,
