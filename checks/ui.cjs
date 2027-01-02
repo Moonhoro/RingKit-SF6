@@ -791,7 +791,9 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(() => window.modelRequest.angle === 1);
     await page.keyboard.press('Escape');
     await page.locator('dialog[open]').waitFor({ state: 'hidden' });
-    await page.locator('.fitPrev').click();
+    // The native dialog closes before React removes its duplicate preview controls.
+    await page.locator('.fitPreview dialog .fitStage').waitFor({ state: 'detached' });
+    await page.locator('.fitPreview > .fitStage .fitPrev').click();
     await page.locator('.fitShape').waitFor();
     await page.screenshot({ path: 'checks/mix.png' });
     await click('看原图');
